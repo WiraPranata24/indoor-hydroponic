@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Common helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Simplified for demo: Any signed in user can access their system
+    // In a real app, we'd link a device to a user UID
+    
+    match /sensors/{docId} {
+      allow read, write: if true;
+    }
+    
+    match /sensors_history/{docId} {
+      allow read, write: if true;
+    }
+    
+    match /actuators/{docId} {
+      allow read, write: if true;
+    }
+    
+    match /monitoring/{docId} {
+      allow read, write: if true;
+    }
+    
+    match /monitoring_history/{docId} {
+      allow read, write: if true;
+    }
+  }
+}

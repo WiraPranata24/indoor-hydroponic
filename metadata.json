@@ -1,0 +1,11 @@
+{
+  "name": "HydroGuard IoT",
+  "description": "A minimalist, modern PWA for monitoring and controlling indoor hydroponic systems with AI-powered plant health analysis.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

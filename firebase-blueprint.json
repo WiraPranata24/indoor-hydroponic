@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "SensorData": {
+      "title": "Sensor Data",
+      "description": "Real-time measurements from the hydroponic system",
+      "type": "object",
+      "properties": {
+        "ph": { "type": "number", "description": "Water pH level" },
+        "tds": { "type": "number", "description": "Total Dissolved Solids (ppm)" },
+        "temperature": { "type": "number", "description": "Water/Air temperature" },
+        "humidity": { "type": "number", "description": "Air humidity (%)" },
+        "lux": { "type": "number", "description": "Light intensity" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ph", "tds", "temperature", "timestamp"]
+    },
+    "ActuatorStatus": {
+      "title": "Actuator Status",
+      "description": "Control states for the hydroponic hardware",
+      "type": "object",
+      "properties": {
+        "isAutoMode": { "type": "boolean", "description": "Whether the system is in automatic control mode" },
+        "pump": { "type": "boolean" },
+        "nutrientA": { "type": "boolean" },
+        "nutrientB": { "type": "boolean" },
+        "fan": { "type": "boolean" },
+        "light": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["isAutoMode", "pump", "nutrientA", "nutrientB", "fan", "light", "updatedAt"]
+    },
+    "PlantImage": {
+      "title": "Plant Image & Analysis",
+      "description": "Visual monitoring and AI health analysis",
+      "type": "object",
+      "properties": {
+        "imageUrl": { "type": "string" },
+        "healthStatus": { "type": "string", "enum": ["good", "warning", "bad"] },
+        "harvestPrediction": { "type": "integer", "description": "Days remaining to harvest" },
+        "analysisNotes": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["imageUrl", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/sensors/latest": {
+      "schema": "SensorData",
+      "description": "The most recent sensor readings"
+    },
+    "/sensors_history/{timestamp}": {
+      "schema": "SensorData",
+      "description": "Historical sensor data for charting"
+    },
+    "/actuators/status": {
+      "schema": "ActuatorStatus",
+      "description": "Current control state for the hardware"
+    },
+    "/monitoring/latest_image": {
+      "schema": "PlantImage",
+      "description": "The latest image and its AI analysis"
+    },
+    "/monitoring_history/{timestamp}": {
+      "schema": "PlantImage",
+      "description": "Historical snapshots and analysis"
+    }
+  }
+}
